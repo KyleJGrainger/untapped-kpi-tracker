@@ -19,6 +19,7 @@
   from = "/faq.html"
   to = "/faq"
   status = 301
+  force = true
 
 # Weekly digest — Fridays 14:00 UTC. Adjust the cron as you like.
 [functions."digest"]
