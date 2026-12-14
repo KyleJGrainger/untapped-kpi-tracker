@@ -335,21 +335,21 @@
     #lp-root .btn:active{transform:translateY(0) scale(.985);box-shadow:none}
     #lp-root a.lp-ghost:hover{background:rgba(255,255,255,.06) !important;color:#fff !important;border-color:rgba(255,255,255,.5) !important}
     #lp-root .lp-lift{transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease}
-    #lp-root .lp-lift:hover,
-    #lp-root .lp-reveal.is-in.lp-lift:hover{transform:translateY(-3px);border-color:rgba(255,255,255,.38);box-shadow:0 14px 32px rgba(0,0,0,.35)}
+    #lp-root .lp-lift:hover{transform:translateY(-3px);border-color:rgba(255,255,255,.38);box-shadow:0 14px 32px rgba(0,0,0,.35)}
   }
   @media (prefers-reduced-motion:no-preference){
     html:not(.app-boot){scroll-behavior:smooth}
-    #lp-root .lp-reveal.lp-pending{opacity:0;transform:translateY(12px)}
-    #lp-root .lp-reveal.lp-pending.is-in{opacity:1;transform:none;transition:opacity .48s ease,transform .48s ease}
+    #lp-root .lp-fold{clip-path:inset(0% 0% 0% 0% round 12px);transition:clip-path .52s cubic-bezier(.22,.7,.2,1),opacity .42s ease;transition-delay:var(--lp-fold-delay,0ms)}
+    #lp-root .lp-fold.is-shut{clip-path:inset(46% 8% 46% 8% round 12px);opacity:0}
   }
   @media (prefers-reduced-motion:reduce){
     html:not(.app-boot) header.top,
     html:not(.app-boot) header.top::after,
     #lp-root .btn,
     #lp-root .lp-lift,
+    #lp-root .lp-fold,
     #lp-root .card>button{transition:none}
-    #lp-root .lp-reveal{opacity:1 !important;transform:none !important;animation:none !important}
+    #lp-root .lp-fold{opacity:1 !important;clip-path:none !important}
   }
 </style>
 </head>
@@ -377,17 +377,17 @@
 
     <!-- PROOF -->
     <div class="lp-proof" style="max-width:920px;margin:24px auto 0;padding:0 22px;display:grid;grid-template-columns:repeat(4,1fr);gap:12px;text-align:center">
-      <div class="card lp-lift lp-reveal" style="padding:16px 10px"><div style="font-family:Iowan Old Style,Georgia,serif;font-size:26px;color:#FFC600">200+</div><div class="muted" style="font-size:12px;margin-top:2px">businesses, over 4 years</div></div>
-      <div class="card lp-lift lp-reveal" style="padding:16px 10px"><div style="font-family:Iowan Old Style,Georgia,serif;font-size:26px;color:#FFC600">6 weeks</div><div class="muted" style="font-size:12px;margin-top:2px">typical time to hire</div></div>
-      <div class="card lp-lift lp-reveal" style="padding:16px 10px"><div style="font-family:Iowan Old Style,Georgia,serif;font-size:26px;color:#FFC600">Up to 70%</div><div class="muted" style="font-size:12px;margin-top:2px">cheaper than the UK, US and Australia</div></div>
-      <div class="card lp-lift lp-reveal" style="padding:16px 10px"><div style="font-family:Iowan Old Style,Georgia,serif;font-size:26px;color:#FFC600">B Corp</div><div class="muted" style="font-size:12px;margin-top:2px">mission-led company</div></div>
+      <div class="card lp-lift" style="padding:16px 10px"><div style="font-family:Iowan Old Style,Georgia,serif;font-size:26px;color:#FFC600">200+</div><div class="muted" style="font-size:12px;margin-top:2px">businesses, over 4 years</div></div>
+      <div class="card lp-lift" style="padding:16px 10px"><div style="font-family:Iowan Old Style,Georgia,serif;font-size:26px;color:#FFC600">6 weeks</div><div class="muted" style="font-size:12px;margin-top:2px">typical time to hire</div></div>
+      <div class="card lp-lift" style="padding:16px 10px"><div style="font-family:Iowan Old Style,Georgia,serif;font-size:26px;color:#FFC600">Up to 70%</div><div class="muted" style="font-size:12px;margin-top:2px">cheaper than the UK, US and Australia</div></div>
+      <div class="card lp-lift" style="padding:16px 10px"><div style="font-family:Iowan Old Style,Georgia,serif;font-size:26px;color:#FFC600">B Corp</div><div class="muted" style="font-size:12px;margin-top:2px">mission-led company</div></div>
     </div>
 
     <!-- ALTERNATIVE TO OUTSOURCING -->
-    <div id="alternative" class="lp-reveal" style="margin-top:52px">
+    <div id="alternative" style="margin-top:52px">
       <div style="max-width:920px;margin:0 auto;padding:0 22px"><div class="lab" style="text-align:center">An alternative to outsourcing</div><div style="width:34px;height:3px;background:#FF6900;margin:6px auto 22px"></div></div>
       <div style="max-width:720px;margin:0 auto;padding:0 22px">
-        <div class="card lp-lift" style="padding:24px;text-align:center">
+        <div class="card lp-lift lp-fold" style="padding:24px;text-align:center">
           <h2 style="font-family:Iowan Old Style,Georgia,serif;font-size:24px;margin:0 0 10px">Thinking about outsourcing?</h2>
           <p class="muted" style="font-size:15px;line-height:1.6;margin:0">Hire your own dedicated offshore teammate instead of sharing an outsourced team. They work for you, on your hours, in your tools. The work stays with your people.</p>
         </div>
@@ -395,17 +395,17 @@
     </div>
 
     <!-- ACCORDION -->
-    <div class="lp-reveal" style="max-width:720px;margin:46px auto 0;padding:0 22px">
+    <div style="max-width:720px;margin:46px auto 0;padding:0 22px">
       <div class="lab" style="text-align:center">The detail</div>
       <div style="width:34px;height:3px;background:#FF6900;margin:6px auto 22px"></div>
       <div class="card" style="padding:0;margin-bottom:10px;overflow:hidden">
         <button onclick="lpAcc(0)" style="width:100%;background:none;border:0;color:#fff;cursor:pointer;padding:15px 18px;display:flex;justify-content:space-between;align-items:center;font-size:15px;font-family:inherit;text-align:left"><span style="font-weight:600">How it works</span><span id="acc_ch_0" style="color:#FF6900;font-size:20px;line-height:1">−</span></button>
         <div id="acc_bd_0" style="display:block;padding:2px 18px 20px">
           <div class="lp-steps" style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px">
-            <div class="card" style="padding:16px"><div style="font-family:Iowan Old Style,Georgia,serif;font-size:22px;color:#FFC600">1</div><b style="display:block;margin:6px 0 4px;font-size:14.5px">Sign your terms</b><span class="muted" style="font-size:12.5px;line-height:1.5">Review and e-sign your regional MSA in minutes — your details flow straight in.</span></div>
-            <div class="card" style="padding:16px"><div style="font-family:Iowan Old Style,Georgia,serif;font-size:22px;color:#FFC600">2</div><b style="display:block;margin:6px 0 4px;font-size:14.5px">Pay a refundable deposit</b><span class="muted" style="font-size:12.5px;line-height:1.5">A £1,000-per-role deposit kicks off your project — fully refundable if we fail to deliver.</span></div>
-            <div class="card" style="padding:16px"><div style="font-family:Iowan Old Style,Georgia,serif;font-size:22px;color:#FFC600">3</div><b style="display:block;margin:6px 0 4px;font-size:14.5px">Expert discovery call</b><span class="muted" style="font-size:12.5px;line-height:1.5">Meet your dedicated delivery lead, who scopes the role and agrees the ideal profile.</span></div>
-            <div class="card" style="padding:16px"><div style="font-family:Iowan Old Style,Georgia,serif;font-size:22px;color:#FFC600">4</div><b style="display:block;margin:6px 0 4px;font-size:14.5px">Meet your shortlist</b><span class="muted" style="font-size:12.5px;line-height:1.5">We source, vet and present a shortlist in your own branded room. Interview and hire.</span></div>
+            <div class="card lp-fold" style="padding:16px"><div style="font-family:Iowan Old Style,Georgia,serif;font-size:22px;color:#FFC600">1</div><b style="display:block;margin:6px 0 4px;font-size:14.5px">Sign your terms</b><span class="muted" style="font-size:12.5px;line-height:1.5">Review and e-sign your regional MSA in minutes — your details flow straight in.</span></div>
+            <div class="card lp-fold" style="padding:16px"><div style="font-family:Iowan Old Style,Georgia,serif;font-size:22px;color:#FFC600">2</div><b style="display:block;margin:6px 0 4px;font-size:14.5px">Pay a refundable deposit</b><span class="muted" style="font-size:12.5px;line-height:1.5">A £1,000-per-role deposit kicks off your project — fully refundable if we fail to deliver.</span></div>
+            <div class="card lp-fold" style="padding:16px"><div style="font-family:Iowan Old Style,Georgia,serif;font-size:22px;color:#FFC600">3</div><b style="display:block;margin:6px 0 4px;font-size:14.5px">Expert discovery call</b><span class="muted" style="font-size:12.5px;line-height:1.5">Meet your dedicated delivery lead, who scopes the role and agrees the ideal profile.</span></div>
+            <div class="card lp-fold" style="padding:16px"><div style="font-family:Iowan Old Style,Georgia,serif;font-size:22px;color:#FFC600">4</div><b style="display:block;margin:6px 0 4px;font-size:14.5px">Meet your shortlist</b><span class="muted" style="font-size:12.5px;line-height:1.5">We source, vet and present a shortlist in your own branded room. Interview and hire.</span></div>
           </div>
           <p style="margin:16px 0 0;text-align:center;color:#cdd6df;font-size:14px;line-height:1.6">Every placement is <b style="color:#FFC600">fully inclusive</b> — EOR, HR, payroll, legal, IT &amp; workspace, for one simple monthly cost.</p>
         </div>
@@ -415,12 +415,12 @@
         <div id="acc_bd_1" style="display:none;padding:2px 18px 20px">
           <p style="margin:0 0 16px;text-align:center;color:#cdd6df;font-size:14px;line-height:1.6">We run the entire employment lifecycle, so you get a teammate without the admin.</p>
           <div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center">
-            <div style="border:1px solid #2b333d;border-radius:8px;padding:10px 14px;font-size:14px"><span style="color:#FF6900">●</span> Advertising &amp; Sourcing</div>
-            <div style="border:1px solid #2b333d;border-radius:8px;padding:10px 14px;font-size:14px"><span style="color:#FF6900">●</span> Assessment &amp; Selection</div>
-            <div style="border:1px solid #2b333d;border-radius:8px;padding:10px 14px;font-size:14px"><span style="color:#FF6900">●</span> Onboarding</div>
-            <div style="border:1px solid #2b333d;border-radius:8px;padding:10px 14px;font-size:14px"><span style="color:#FF6900">●</span> HR &amp; Payroll</div>
-            <div style="border:1px solid #2b333d;border-radius:8px;padding:10px 14px;font-size:14px"><span style="color:#FF6900">●</span> Office &amp; IT set-up</div>
-            <div style="border:1px solid #2b333d;border-radius:8px;padding:10px 14px;font-size:14px"><span style="color:#FF6900">●</span> Offboarding</div>
+            <div class="lp-fold" style="border:1px solid #2b333d;border-radius:8px;padding:10px 14px;font-size:14px"><span style="color:#FF6900">●</span> Advertising &amp; Sourcing</div>
+            <div class="lp-fold" style="border:1px solid #2b333d;border-radius:8px;padding:10px 14px;font-size:14px"><span style="color:#FF6900">●</span> Assessment &amp; Selection</div>
+            <div class="lp-fold" style="border:1px solid #2b333d;border-radius:8px;padding:10px 14px;font-size:14px"><span style="color:#FF6900">●</span> Onboarding</div>
+            <div class="lp-fold" style="border:1px solid #2b333d;border-radius:8px;padding:10px 14px;font-size:14px"><span style="color:#FF6900">●</span> HR &amp; Payroll</div>
+            <div class="lp-fold" style="border:1px solid #2b333d;border-radius:8px;padding:10px 14px;font-size:14px"><span style="color:#FF6900">●</span> Office &amp; IT set-up</div>
+            <div class="lp-fold" style="border:1px solid #2b333d;border-radius:8px;padding:10px 14px;font-size:14px"><span style="color:#FF6900">●</span> Offboarding</div>
           </div>
         </div>
       </div>
@@ -444,13 +444,13 @@
       <div class="card" style="padding:0;margin-bottom:10px;overflow:hidden">
         <button onclick="lpAcc(3)" style="width:100%;background:none;border:0;color:#fff;cursor:pointer;padding:15px 18px;display:flex;justify-content:space-between;align-items:center;font-size:15px;font-family:inherit;text-align:left"><span style="font-weight:600">In the media</span><span id="acc_ch_3" style="color:#FF6900;font-size:20px;line-height:1">+</span></button>
         <div id="acc_bd_3" style="display:none;padding:2px 18px 20px">
-          <div style="max-width:520px;margin:0 auto"><a href="https://www.youtube.com/watch?v=FIBQP_7yeGY" target="_blank" rel="noopener" class="card" style="padding:0;text-decoration:none;color:inherit;overflow:hidden;display:block"><div style="position:relative;aspect-ratio:16/9;background:#000"><img src="https://img.youtube.com/vi/FIBQP_7yeGY/hqdefault.jpg" alt="The only podcast you'll ever need to listen to on offshore hiring" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block"><span style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:56px;height:56px;border-radius:50%;background:rgba(16,24,32,.62);display:flex;align-items:center;justify-content:center;color:#fff;font-size:18px;padding-left:3px">&#9654;</span></div><div style="padding:15px 17px"><b style="font-size:15px">The only podcast you'll ever need to listen to on offshore hiring</b><div class="muted" style="font-size:12.5px;margin-top:3px">Watch on YouTube &#8599;</div></div></a></div>
+          <div style="max-width:520px;margin:0 auto"><a href="https://www.youtube.com/watch?v=FIBQP_7yeGY" target="_blank" rel="noopener" class="card lp-fold" style="padding:0;text-decoration:none;color:inherit;overflow:hidden;display:block"><div style="position:relative;aspect-ratio:16/9;background:#000"><img src="https://img.youtube.com/vi/FIBQP_7yeGY/hqdefault.jpg" alt="The only podcast you'll ever need to listen to on offshore hiring" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block"><span style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:56px;height:56px;border-radius:50%;background:rgba(16,24,32,.62);display:flex;align-items:center;justify-content:center;color:#fff;font-size:18px;padding-left:3px">&#9654;</span></div><div style="padding:15px 17px"><b style="font-size:15px">The only podcast you'll ever need to listen to on offshore hiring</b><div class="muted" style="font-size:12.5px;margin-top:3px">Watch on YouTube &#8599;</div></div></a></div>
         </div>
       </div>
     </div>
 
     <!-- FAQ -->
-    <div id="questions" class="lp-reveal" style="max-width:720px;margin:52px auto 0;padding:0 22px">
+    <div id="questions" style="max-width:720px;margin:52px auto 0;padding:0 22px">
       <div class="lab" style="text-align:center">Questions people ask</div>
       <div style="width:34px;height:3px;background:#FF6900;margin:6px auto 22px"></div>
       <div class="card" style="padding:0;margin-bottom:10px;overflow:hidden">
@@ -475,18 +475,18 @@
     </div>
 
     <!-- TESTIMONIALS -->
-    <div class="lp-reveal" style="margin-top:52px">
+    <div style="margin-top:52px">
       <div style="max-width:920px;margin:0 auto;padding:0 22px"><div class="lab" style="text-align:center">What clients say</div><div style="width:34px;height:3px;background:#FF6900;margin:6px auto 22px"></div></div>
       <div class="lp-quotes" style="max-width:900px;margin:0 auto;padding:0 22px;display:flex;flex-wrap:wrap;gap:14px">
-        <div class="card lp-lift" style="padding:24px;flex:1;min-width:min(280px,100%)">
+        <div class="card lp-lift lp-fold" style="padding:24px;flex:1;min-width:min(280px,100%)">
           <p style="font-family:Iowan Old Style,Georgia,serif;font-size:16.5px;line-height:1.6;margin:0">“Untapped hooked us up with awesome offshore recruiters who've been perfect for us — they took the time to get what we needed and delivered. We couldn't speak highly enough about them.”</p>
           <p class="muted" style="font-size:13px;margin-top:12px">Martyn Aitken · Director, AJ Connect</p>
         </div>
-        <div class="card lp-lift" style="padding:24px;flex:1;min-width:min(280px,100%)">
+        <div class="card lp-lift lp-fold" style="padding:24px;flex:1;min-width:min(280px,100%)">
           <p style="font-family:Iowan Old Style,Georgia,serif;font-size:16.5px;line-height:1.6;margin:0">“The challenge is always finding a supplier that truly understands a small UK business. Untapped ticked every box — after one consultation they were working my brief and sending relevant CVs, with an excellent turnaround.”</p>
           <p class="muted" style="font-size:13px;margin-top:12px">Dal Pawar · Owner, AssureBio</p>
         </div>
-        <div class="card lp-lift" style="padding:24px;flex:1;min-width:min(280px,100%)">
+        <div class="card lp-lift lp-fold" style="padding:24px;flex:1;min-width:min(280px,100%)">
           <p style="font-family:Iowan Old Style,Georgia,serif;font-size:16.5px;line-height:1.6;margin:0">“We’ve been working with Untapped for the past 18 months and the team have been brilliant. They guided us through every step of building a delivery team of 180 consultants and back office roles, from talent sourcing to onboarding. I wouldn’t hesitate to recommend Untapped to any business looking to scale delivery capability or explore offshore recruitment.”</p>
           <p class="muted" style="font-size:13px;margin-top:12px">Francesca Clarke · Head of People at Major Players &amp; Arrows Group</p>
         </div>
@@ -522,7 +522,7 @@
     </div>
 
     <!-- MISSION -->
-    <div class="lp-reveal" style="max-width:760px;margin:60px auto 0;padding:0 22px;text-align:center">
+    <div style="max-width:760px;margin:60px auto 0;padding:0 22px;text-align:center">
       <p style="font-family:Iowan Old Style,Georgia,serif;font-size:19px;line-height:1.6;color:#eef0f3;margin:0">A fairer way to hire. Teammates from South Africa, the Philippines and Latin America, <span style="color:#FFC600">paid fairly and treated with respect</span>.</p>
       <p class="muted" style="font-size:13px;margin-top:12px">Untapped is a B Corp. Founded by <a href="https://www.linkedin.com/in/kyle-grainger/" rel="me noopener" target="_blank">Kyle Grainger</a>, who has 17 years of hiring experience. Untapped has been hiring in overseas markets for over 4 years.</p>
     </div>
@@ -586,45 +586,45 @@
     if (!target || !root.contains(target)) return;
     e.preventDefault();
     scrollToTarget(target, reduce ? 'auto' : 'smooth');
-    if (history.pushState) history.pushState(null, '', '#' + id);
   });
 
+  function finishIncomingHash() {
+    if (location.hash.length < 2 || !history.replaceState) return;
+    var el = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (!el || !root.contains(el)) return;
+    document.documentElement.style.scrollBehavior = 'auto';
+    scrollToTarget(el, 'auto');
+    document.documentElement.style.scrollBehavior = '';
+    if (header) header.classList.toggle('is-scrolled', window.scrollY > 8);
+    history.replaceState(null, '', location.pathname + location.search);
+  }
+  if (location.hash.length > 1) {
+    document.documentElement.style.scrollBehavior = 'auto';
+    window.addEventListener('pageshow', finishIncomingHash);
+  }
+
   if (reduce || !('IntersectionObserver' in window)) return;
-  var reveals = root.querySelectorAll('.lp-reveal');
-  var pending = [];
-  var hashId = location.hash.length > 1 ? decodeURIComponent(location.hash.slice(1)) : '';
-  var hashEl = hashId ? document.getElementById(hashId) : null;
-  reveals.forEach(function (node) {
-    if (hashEl && (node === hashEl || node.contains(hashEl))) return;
-    var rect = node.getBoundingClientRect();
-    if (rect.top < window.innerHeight * 0.92 && rect.bottom > 0) return;
-    node.classList.add('lp-pending');
-    pending.push(node);
-  });
-  if (!pending.length) return;
-  var seen = new IntersectionObserver(function (entries) {
-    entries.forEach(function (entry) {
-      if (!entry.isIntersecting) return;
-      entry.target.classList.add('is-in');
-      entry.target.addEventListener('transitionend', function () {
-        entry.target.style.transitionDelay = '';
-      }, { once: true });
-      seen.unobserve(entry.target);
-    });
-  }, { threshold: 0.16, rootMargin: '0px 0px -8% 0px' });
-  pending.forEach(function (node) {
-    var parent = node.parentElement;
-    if (parent && parent.classList.contains('lp-proof')) {
-      var delay = 0;
-      var sib = node.previousElementSibling;
-      while (sib) {
-        if (sib.classList && sib.classList.contains('lp-pending')) delay += 70;
-        sib = sib.previousElementSibling;
-      }
-      if (delay) node.style.transitionDelay = delay + 'ms';
+  var folds = root.querySelectorAll('.lp-fold');
+  if (!folds.length) return;
+  folds.forEach(function (el) {
+    var delay = 0;
+    var sib = el.previousElementSibling;
+    while (sib) {
+      if (sib.classList && sib.classList.contains('lp-fold')) delay += 60;
+      sib = sib.previousElementSibling;
     }
-    seen.observe(node);
+    if (delay) el.style.setProperty('--lp-fold-delay', delay + 'ms');
+    var rect = el.getBoundingClientRect();
+    var vh = window.innerHeight || 800;
+    var visible = rect.height > 0 && rect.bottom > vh * 0.12 && rect.top < vh * 0.9;
+    if (!visible) el.classList.add('is-shut');
   });
+  var foldWatch = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      entry.target.classList.toggle('is-shut', !entry.isIntersecting);
+    });
+  }, { threshold: 0, rootMargin: '-10% 0px -10% 0px' });
+  folds.forEach(function (el) { foldWatch.observe(el); });
 })();
 </script>
 <script>
