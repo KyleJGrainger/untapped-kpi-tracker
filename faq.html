@@ -277,21 +277,21 @@
     #lp-root .btn:active{transform:translateY(0) scale(.985);box-shadow:none}
     #lp-root a.lp-ghost:hover{background:rgba(255,255,255,.06) !important;color:#fff !important;border-color:rgba(255,255,255,.5) !important}
     #lp-root .lp-lift{transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease}
-    #lp-root .lp-lift:hover,
-    #lp-root .lp-reveal.is-in.lp-lift:hover{transform:translateY(-3px);border-color:rgba(255,255,255,.38);box-shadow:0 14px 32px rgba(0,0,0,.35)}
+    #lp-root .lp-lift:hover{transform:translateY(-3px);border-color:rgba(255,255,255,.38);box-shadow:0 14px 32px rgba(0,0,0,.35)}
   }
   @media (prefers-reduced-motion:no-preference){
     html:not(.app-boot){scroll-behavior:smooth}
-    #lp-root .lp-reveal.lp-pending{opacity:0;transform:translateY(12px)}
-    #lp-root .lp-reveal.lp-pending.is-in{opacity:1;transform:none;transition:opacity .48s ease,transform .48s ease}
+    #lp-root .lp-fold{clip-path:inset(0% 0% 0% 0% round 12px);transition:clip-path .52s cubic-bezier(.22,.7,.2,1),opacity .42s ease;transition-delay:var(--lp-fold-delay,0ms)}
+    #lp-root .lp-fold.is-shut{clip-path:inset(46% 8% 46% 8% round 12px);opacity:0}
   }
   @media (prefers-reduced-motion:reduce){
     html:not(.app-boot) header.top,
     html:not(.app-boot) header.top::after,
     #lp-root .btn,
     #lp-root .lp-lift,
+    #lp-root .lp-fold,
     #lp-root .card>button{transition:none}
-    #lp-root .lp-reveal{opacity:1 !important;transform:none !important;animation:none !important}
+    #lp-root .lp-fold{opacity:1 !important;clip-path:none !important}
   }
 </style>
 </head>
@@ -400,45 +400,45 @@
     if (!target || !root.contains(target)) return;
     e.preventDefault();
     scrollToTarget(target, reduce ? 'auto' : 'smooth');
-    if (history.pushState) history.pushState(null, '', '#' + id);
   });
 
+  function finishIncomingHash() {
+    if (location.hash.length < 2 || !history.replaceState) return;
+    var el = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (!el || !root.contains(el)) return;
+    document.documentElement.style.scrollBehavior = 'auto';
+    scrollToTarget(el, 'auto');
+    document.documentElement.style.scrollBehavior = '';
+    if (header) header.classList.toggle('is-scrolled', window.scrollY > 8);
+    history.replaceState(null, '', location.pathname + location.search);
+  }
+  if (location.hash.length > 1) {
+    document.documentElement.style.scrollBehavior = 'auto';
+    window.addEventListener('pageshow', finishIncomingHash);
+  }
+
   if (reduce || !('IntersectionObserver' in window)) return;
-  var reveals = root.querySelectorAll('.lp-reveal');
-  var pending = [];
-  var hashId = location.hash.length > 1 ? decodeURIComponent(location.hash.slice(1)) : '';
-  var hashEl = hashId ? document.getElementById(hashId) : null;
-  reveals.forEach(function (node) {
-    if (hashEl && (node === hashEl || node.contains(hashEl))) return;
-    var rect = node.getBoundingClientRect();
-    if (rect.top < window.innerHeight * 0.92 && rect.bottom > 0) return;
-    node.classList.add('lp-pending');
-    pending.push(node);
-  });
-  if (!pending.length) return;
-  var seen = new IntersectionObserver(function (entries) {
-    entries.forEach(function (entry) {
-      if (!entry.isIntersecting) return;
-      entry.target.classList.add('is-in');
-      entry.target.addEventListener('transitionend', function () {
-        entry.target.style.transitionDelay = '';
-      }, { once: true });
-      seen.unobserve(entry.target);
-    });
-  }, { threshold: 0.16, rootMargin: '0px 0px -8% 0px' });
-  pending.forEach(function (node) {
-    var parent = node.parentElement;
-    if (parent && parent.classList.contains('lp-proof')) {
-      var delay = 0;
-      var sib = node.previousElementSibling;
-      while (sib) {
-        if (sib.classList && sib.classList.contains('lp-pending')) delay += 70;
-        sib = sib.previousElementSibling;
-      }
-      if (delay) node.style.transitionDelay = delay + 'ms';
+  var folds = root.querySelectorAll('.lp-fold');
+  if (!folds.length) return;
+  folds.forEach(function (el) {
+    var delay = 0;
+    var sib = el.previousElementSibling;
+    while (sib) {
+      if (sib.classList && sib.classList.contains('lp-fold')) delay += 60;
+      sib = sib.previousElementSibling;
     }
-    seen.observe(node);
+    if (delay) el.style.setProperty('--lp-fold-delay', delay + 'ms');
+    var rect = el.getBoundingClientRect();
+    var vh = window.innerHeight || 800;
+    var visible = rect.height > 0 && rect.bottom > vh * 0.12 && rect.top < vh * 0.9;
+    if (!visible) el.classList.add('is-shut');
   });
+  var foldWatch = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      entry.target.classList.toggle('is-shut', !entry.isIntersecting);
+    });
+  }, { threshold: 0, rootMargin: '-10% 0px -10% 0px' });
+  folds.forEach(function (el) { foldWatch.observe(el); });
 })();
 
 function lpToggle(prefix, i){
