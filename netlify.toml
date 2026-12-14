@@ -9,6 +9,17 @@
   to = "/.netlify/functions/tracker"
   status = 200
 
+# FAQ lives at faq.html. Pretty URLs serve /faq; these send the slash and .html forms there too.
+[[redirects]]
+  from = "/faq/"
+  to = "/faq"
+  status = 301
+
+[[redirects]]
+  from = "/faq.html"
+  to = "/faq"
+  status = 301
+
 # Weekly digest — Fridays 14:00 UTC. Adjust the cron as you like.
 [functions."digest"]
   schedule = "0 14 * * 5"
@@ -36,6 +47,16 @@
 
 [[headers]]
   for = "/index.html"
+  [headers.values]
+    Link = "</llms.txt>; rel=\"describedby\"; type=\"text/plain\", </sitemap.xml>; rel=\"sitemap\""
+
+[[headers]]
+  for = "/faq"
+  [headers.values]
+    Link = "</llms.txt>; rel=\"describedby\"; type=\"text/plain\", </sitemap.xml>; rel=\"sitemap\""
+
+[[headers]]
+  for = "/faq.html"
   [headers.values]
     Link = "</llms.txt>; rel=\"describedby\"; type=\"text/plain\", </sitemap.xml>; rel=\"sitemap\""
 

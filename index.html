@@ -163,84 +163,7 @@
       "primaryImageOfPage": {
         "@type": "ImageObject",
         "url": "https://hire.tryuntapped.com/untapped-logo.png"
-      },
-      "hasPart": {
-        "@id": "https://hire.tryuntapped.com/#faq"
       }
-    },
-    {
-      "@type": "FAQPage",
-      "@id": "https://hire.tryuntapped.com/#faq",
-      "url": "https://hire.tryuntapped.com/#questions",
-      "isPartOf": {
-        "@id": "https://hire.tryuntapped.com/#webpage"
-      },
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "What is Untapped?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Untapped is a done-for-you global hiring and payroll service. We find a specialist for the role, hire them as your teammate, and run the employment. Untapped is a B Corp, founded by Kyle Grainger, who has 17 years of hiring experience. Untapped has been hiring in overseas markets for over 4 years."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "How is this different from outsourcing?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "This is an alternative to outsourcing. You hire your own dedicated offshore teammate, instead of sharing an outsourced team. They work for you, on your hours, in your tools."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Where do you hire?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Mainly in South Africa and the Philippines, plus Latin America. Teammates work UK hours, or yours."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "How long does a hire take?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "About 6 weeks is typical, from signing your terms to your teammate starting."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "What does it cost?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Up to 70% cheaper than hiring in the UK, US or Australia. You pay one monthly cost, and it depends on the role."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "What are the contract terms?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "A 90-day minimum, then monthly rolling. You can give 30 days' notice at any time."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Who uses Untapped?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Untapped has placed people into 200+ businesses over 4+ years, including recruitment agencies, tech platforms, accountancy, marketing and other firms."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "What's included?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Payroll, HR, legal and employer of record (EOR). The hiring is included, so you are not setting those up yourself."
-          }
-        }
-      ]
     }
   ]
 }
@@ -377,8 +300,10 @@
   html:not(:has(#lp-root)) .lp-nav{display:none !important}
   html:not(.app-boot) .lp-nav a{color:rgba(255,255,255,.72);text-decoration:none;font-size:13px;line-height:1.2;white-space:nowrap}
   html:not(.app-boot) .lp-nav a:hover,
-  html:not(.app-boot) .lp-nav a[aria-current="true"]{color:#fff}
-  html:not(.app-boot) .lp-nav a[aria-current="true"]{background-image:linear-gradient(#FF6900,#FF6900);background-repeat:no-repeat;background-size:100% 1px;background-position:0 100%}
+  html:not(.app-boot) .lp-nav a[aria-current="true"],
+  html:not(.app-boot) .lp-nav a[aria-current="page"]{color:#fff}
+  html:not(.app-boot) .lp-nav a[aria-current="true"],
+  html:not(.app-boot) .lp-nav a[aria-current="page"]{background-image:linear-gradient(#FF6900,#FF6900);background-repeat:no-repeat;background-size:100% 1px;background-position:0 100%}
   #lp-root .lp-steps{grid-template-columns:1fr 1fr !important}
   #lp-root .lp-quotes .card{min-width:min(280px,100%)}
   #lp-root .lp-cta .btn{display:inline-flex;align-items:center;justify-content:center}
@@ -433,7 +358,7 @@
   <img id="logo" alt="Untapped">
   <nav class="lp-nav" aria-label="On this page">
     <a href="#alternative">An alternative to outsourcing</a>
-    <a href="#questions">Questions people ask</a>
+    <a href="/faq">Questions people ask</a>
   </nav>
   <div class="who" id="who"></div>
 </div></header>
@@ -529,36 +454,23 @@
       <div class="lab" style="text-align:center">Questions people ask</div>
       <div style="width:34px;height:3px;background:#FF6900;margin:6px auto 22px"></div>
       <div class="card" style="padding:0;margin-bottom:10px;overflow:hidden">
-        <button onclick="faqAcc(0)" style="width:100%;background:none;border:0;color:#fff;cursor:pointer;padding:15px 18px;display:flex;justify-content:space-between;align-items:center;font-size:15px;font-family:inherit;text-align:left"><span style="font-weight:600">What is Untapped?</span><span id="faq_ch_0" style="color:#FF6900;font-size:20px;line-height:1">−</span></button>
-        <div id="faq_bd_0" style="display:block;padding:2px 18px 20px"><p style="margin:0;color:#cdd6df;font-size:14px;line-height:1.6">Untapped is a done-for-you global hiring and payroll service. We find a specialist for the role, hire them as your teammate, and run the employment. Untapped is a B Corp, founded by <a href="https://www.linkedin.com/in/kyle-grainger/" rel="me noopener" target="_blank">Kyle Grainger</a>, who has 17 years of hiring experience. Untapped has been hiring in overseas markets for over 4 years.</p></div>
+        <button onclick="faqAcc(0)" style="width:100%;background:none;border:0;color:#fff;cursor:pointer;padding:15px 18px;display:flex;justify-content:space-between;align-items:center;font-size:15px;font-family:inherit;text-align:left"><span style="font-weight:600">How long does a hire take?</span><span id="faq_ch_0" style="color:#FF6900;font-size:20px;line-height:1">−</span></button>
+        <div id="faq_bd_0" style="display:block;padding:2px 18px 20px"><p style="margin:0;color:#cdd6df;font-size:14px;line-height:1.6">About 6 weeks is typical, from signing your terms to your teammate starting.</p></div>
       </div>
       <div class="card" style="padding:0;margin-bottom:10px;overflow:hidden">
-        <button onclick="faqAcc(1)" style="width:100%;background:none;border:0;color:#fff;cursor:pointer;padding:15px 18px;display:flex;justify-content:space-between;align-items:center;font-size:15px;font-family:inherit;text-align:left"><span style="font-weight:600">How is this different from outsourcing?</span><span id="faq_ch_1" style="color:#FF6900;font-size:20px;line-height:1">+</span></button>
-        <div id="faq_bd_1" style="display:none;padding:2px 18px 20px"><p style="margin:0;color:#cdd6df;font-size:14px;line-height:1.6">This is an alternative to outsourcing. You hire your own dedicated offshore teammate, instead of sharing an outsourced team. They work for you, on your hours, in your tools.</p></div>
+        <button onclick="faqAcc(1)" style="width:100%;background:none;border:0;color:#fff;cursor:pointer;padding:15px 18px;display:flex;justify-content:space-between;align-items:center;font-size:15px;font-family:inherit;text-align:left"><span style="font-weight:600">What does it cost?</span><span id="faq_ch_1" style="color:#FF6900;font-size:20px;line-height:1">+</span></button>
+        <div id="faq_bd_1" style="display:none;padding:2px 18px 20px"><p style="margin:0;color:#cdd6df;font-size:14px;line-height:1.6">Up to 70% cheaper than hiring in the UK, US or Australia. You pay one monthly cost, and it depends on the role.</p></div>
       </div>
       <div class="card" style="padding:0;margin-bottom:10px;overflow:hidden">
-        <button onclick="faqAcc(2)" style="width:100%;background:none;border:0;color:#fff;cursor:pointer;padding:15px 18px;display:flex;justify-content:space-between;align-items:center;font-size:15px;font-family:inherit;text-align:left"><span style="font-weight:600">Where do you hire?</span><span id="faq_ch_2" style="color:#FF6900;font-size:20px;line-height:1">+</span></button>
-        <div id="faq_bd_2" style="display:none;padding:2px 18px 20px"><p style="margin:0;color:#cdd6df;font-size:14px;line-height:1.6">Mainly in South Africa and the Philippines, plus Latin America. Teammates work UK hours, or yours.</p></div>
+        <button onclick="faqAcc(2)" style="width:100%;background:none;border:0;color:#fff;cursor:pointer;padding:15px 18px;display:flex;justify-content:space-between;align-items:center;font-size:15px;font-family:inherit;text-align:left"><span style="font-weight:600">What are the contract terms?</span><span id="faq_ch_2" style="color:#FF6900;font-size:20px;line-height:1">+</span></button>
+        <div id="faq_bd_2" style="display:none;padding:2px 18px 20px"><p style="margin:0;color:#cdd6df;font-size:14px;line-height:1.6">A 90-day minimum, then monthly rolling. You can give 30 days' notice at any time.</p></div>
       </div>
       <div class="card" style="padding:0;margin-bottom:10px;overflow:hidden">
-        <button onclick="faqAcc(3)" style="width:100%;background:none;border:0;color:#fff;cursor:pointer;padding:15px 18px;display:flex;justify-content:space-between;align-items:center;font-size:15px;font-family:inherit;text-align:left"><span style="font-weight:600">How long does a hire take?</span><span id="faq_ch_3" style="color:#FF6900;font-size:20px;line-height:1">+</span></button>
-        <div id="faq_bd_3" style="display:none;padding:2px 18px 20px"><p style="margin:0;color:#cdd6df;font-size:14px;line-height:1.6">About 6 weeks is typical, from signing your terms to your teammate starting.</p></div>
+        <button onclick="faqAcc(3)" style="width:100%;background:none;border:0;color:#fff;cursor:pointer;padding:15px 18px;display:flex;justify-content:space-between;align-items:center;font-size:15px;font-family:inherit;text-align:left"><span style="font-weight:600">What's included?</span><span id="faq_ch_3" style="color:#FF6900;font-size:20px;line-height:1">+</span></button>
+        <div id="faq_bd_3" style="display:none;padding:2px 18px 20px"><p style="margin:0;color:#cdd6df;font-size:14px;line-height:1.6">Payroll, HR, legal and employer of record (EOR). The hiring is included, so you are not setting those up yourself.</p></div>
       </div>
-      <div class="card" style="padding:0;margin-bottom:10px;overflow:hidden">
-        <button onclick="faqAcc(4)" style="width:100%;background:none;border:0;color:#fff;cursor:pointer;padding:15px 18px;display:flex;justify-content:space-between;align-items:center;font-size:15px;font-family:inherit;text-align:left"><span style="font-weight:600">What does it cost?</span><span id="faq_ch_4" style="color:#FF6900;font-size:20px;line-height:1">+</span></button>
-        <div id="faq_bd_4" style="display:none;padding:2px 18px 20px"><p style="margin:0;color:#cdd6df;font-size:14px;line-height:1.6">Up to 70% cheaper than hiring in the UK, US or Australia. You pay one monthly cost, and it depends on the role.</p></div>
-      </div>
-      <div class="card" style="padding:0;margin-bottom:10px;overflow:hidden">
-        <button onclick="faqAcc(5)" style="width:100%;background:none;border:0;color:#fff;cursor:pointer;padding:15px 18px;display:flex;justify-content:space-between;align-items:center;font-size:15px;font-family:inherit;text-align:left"><span style="font-weight:600">What are the contract terms?</span><span id="faq_ch_5" style="color:#FF6900;font-size:20px;line-height:1">+</span></button>
-        <div id="faq_bd_5" style="display:none;padding:2px 18px 20px"><p style="margin:0;color:#cdd6df;font-size:14px;line-height:1.6">A 90-day minimum, then monthly rolling. You can give 30 days' notice at any time.</p></div>
-      </div>
-      <div class="card" style="padding:0;margin-bottom:10px;overflow:hidden">
-        <button onclick="faqAcc(6)" style="width:100%;background:none;border:0;color:#fff;cursor:pointer;padding:15px 18px;display:flex;justify-content:space-between;align-items:center;font-size:15px;font-family:inherit;text-align:left"><span style="font-weight:600">Who uses Untapped?</span><span id="faq_ch_6" style="color:#FF6900;font-size:20px;line-height:1">+</span></button>
-        <div id="faq_bd_6" style="display:none;padding:2px 18px 20px"><p style="margin:0;color:#cdd6df;font-size:14px;line-height:1.6">Untapped has placed people into 200+ businesses over 4+ years, including recruitment agencies, tech platforms, accountancy, marketing and other firms.</p></div>
-      </div>
-      <div class="card" style="padding:0;margin-bottom:10px;overflow:hidden">
-        <button onclick="faqAcc(7)" style="width:100%;background:none;border:0;color:#fff;cursor:pointer;padding:15px 18px;display:flex;justify-content:space-between;align-items:center;font-size:15px;font-family:inherit;text-align:left"><span style="font-weight:600">What's included?</span><span id="faq_ch_7" style="color:#FF6900;font-size:20px;line-height:1">+</span></button>
-        <div id="faq_bd_7" style="display:none;padding:2px 18px 20px"><p style="margin:0;color:#cdd6df;font-size:14px;line-height:1.6">Payroll, HR, legal and employer of record (EOR). The hiring is included, so you are not setting those up yourself.</p></div>
+      <div class="lp-cta" style="display:flex;justify-content:center;margin-top:18px">
+        <a class="btn" href="/faq" style="text-decoration:none;padding:13px 26px;font-size:15px">See all FAQs</a>
       </div>
     </div>
 
@@ -653,6 +565,7 @@
       if (top <= line && bottom > line) active = a;
     });
     navLinks.forEach(function (a) {
+      if (a.getAttribute('aria-current') === 'page') return;
       if (a === active) a.setAttribute('aria-current', 'true');
       else a.removeAttribute('aria-current');
     });
